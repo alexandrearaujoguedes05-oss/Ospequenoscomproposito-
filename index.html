@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Os Pequenos com Propósito — Ebooks Gratuitos</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:#fdf6ff;color:#2d1b4e;overflow-x:hidden}
+
+/* BG */
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 15% 20%,#f9a8d440 0%,transparent 40%),radial-gradient(circle at 85% 10%,#c4b5fd40 0%,transparent 35%),radial-gradient(circle at 50% 85%,#bfdbfe33 0%,transparent 40%);pointer-events:none;z-index:0}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:56px 24px 48px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f472b6,#a855f7);color:#fff;font-size:.82rem;font-weight:800;padding:7px 18px;border-radius:999px;margin-bottom:20px;box-shadow:0 4px 20px #f472b644;letter-spacing:.5px}
+.hero h1{font-family:'Baloo 2',cursive;font-size:clamp(2rem,7vw,3.8rem);font-weight:800;line-height:1.1;background:linear-gradient(135deg,#a855f7,#f472b6,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px}
+.hero p{color:#7c5cbf;font-size:1.05rem;font-weight:600;max-width:500px;margin:0 auto 28px}
+.hero-emojis{font-size:1.6rem;display:flex;justify-content:center;gap:10px;margin-bottom:32px}
+
+/* AVISO */
+.aviso{background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:16px;padding:16px 24px;max-width:600px;margin:0 auto 40px;display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:700;color:#92400e;border:2px solid #fbbf24}
+.aviso span{font-size:1.5rem}
+
+/* GRID */
+.section{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px 80px}
+.section-title{font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;color:#7c5cbf;margin-bottom:28px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,#d8b4fe,transparent);border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+
+/* CARD */
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 24px rgba(168,85,247,.1);border:2px solid transparent;transition:transform .3s,box-shadow .3s,border-color .3s;animation:fadeUp .5s ease both}
+.card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 16px 48px rgba(168,85,247,.18);border-color:#e9d5ff}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.10s}.card:nth-child(3){animation-delay:.15s}
+.card:nth-child(4){animation-delay:.20s}.card:nth-child(5){animation-delay:.25s}.card:nth-child(6){animation-delay:.30s}
+
+.card-img{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:5rem}
+.card-img .num{position:absolute;top:10px;left:12px;background:rgba(255,255,255,.9);font-family:'Baloo 2',cursive;font-weight:800;font-size:.72rem;color:#a855f7;padding:3px 10px;border-radius:999px;z-index:2}
+.card-img .free{position:absolute;top:10px;right:12px;background:#22c55e;color:#fff;font-family:'Baloo 2',cursive;font-weight:800;font-size:.7rem;padding:3px 10px;border-radius:999px;z-index:2}
+
+.card-body{padding:18px 20px 22px}
+.tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-bottom:8px;color:#fff}
+.card-title{font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:800;line-height:1.2;margin-bottom:5px}
+.card-desc{font-size:.84rem;color:#6b6b8d;line-height:1.5;margin-bottom:16px}
+
+.dl-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:14px;border:none;font-family:'Baloo 2',cursive;font-size:.95rem;font-weight:800;color:#fff;cursor:pointer;transition:filter .2s,transform .15s;text-decoration:none}
+.dl-btn:hover{filter:brightness(1.08);transform:scale(1.02)}
+.dl-btn:active{transform:scale(.97)}
+
+/* COMO USAR */
+.how{background:#fff;border-radius:22px;padding:32px;margin-bottom:40px;box-shadow:0 4px 24px rgba(168,85,247,.08)}
+.how h2{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:#2d1b4e;margin-bottom:20px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.step{text-align:center;padding:16px}
+.step-icon{font-size:2.2rem;margin-bottom:10px}
+.step-num{font-family:'Baloo 2',cursive;font-size:.75rem;font-weight:800;color:#a855f7;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.step p{font-size:.88rem;color:#6b6b8d;line-height:1.5;font-weight:600}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;background:#2d1b4e;color:#c4b5fd;padding:32px 24px;font-size:.88rem;font-weight:600}
+footer a{color:#f472b6;text-decoration:none;font-weight:800}
+footer .f-logo{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:8px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.hero h1{font-size:2rem}.steps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🎁 100% Gratuito — Sem cadastro!</div>
+  <h1>Histórias que<br>Transformam Corações</h1>
+  <p>Baixe gratuitamente os ebooks infantis do <strong>Os Pequenos com Propósito</strong> e leve valores para as crianças da sua vida!</p>
+  <div class="hero-emojis">📖 🌟 🦁 🌈 ✨ 🙏 🦋</div>
+
+  <div class="aviso">
+    <span>💡</span>
+    <div>Clique em <strong>"⬇️ Baixar PDF"</strong> em qualquer ebook abaixo. O PDF abrirá e você poderá salvar no seu dispositivo!</div>
+  </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<div class="section">
+  <div class="how">
+    <h2>📋 Como baixar seus ebooks?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">👇</div>
+        <div class="step-num">Passo 1</div>
+        <p>Escolha a história que deseja baixar</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">⬇️</div>
+        <div class="step-num">Passo 2</div>
+        <p>Clique no botão verde <strong>"Baixar PDF"</strong></p>
+      </div>
+      <div class="step">
+        <div class="step-icon">💾</div>
+        <div class="step-num">Passo 3</div>
+        <p>O PDF abre — salve no celular ou computador</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">📖</div>
+        <div class="step-num">Passo 4</div>
+        <p>Leia com as crianças e aproveite!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATENÇÃO: substitua os href="#" pelos links reais dos seus PDFs no Google Drive -->
+  <div class="section-title">📚 Ebooks Disponíveis para Download</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  <div class="f-logo">Os Pequenos com Propósito</div>
+  <p>Siga no Instagram: <a href="https://instagram.com/ospequenoscomproposito" target="_blank">@ospequenoscomproposito</a></p>
+  <p style="margin-top:8px;opacity:.6;font-size:.78rem">Todos os ebooks são gratuitos e feitos com muito amor 💜</p>
+</footer>
+
+<script>
+// ✏️ EDITE AQUI: coloque o link real do Google Drive de cada PDF
+const books = [
+  { emoji:"🦁", gradient:["#fed7aa","#fdba74"], tag:"Coragem",     tagColor:"#f97316", num:"01", title:"O Leãozinho que Tinha Medo do Escuro", desc:"Uma história sobre coragem, amor e superar os medos com a ajuda de quem amamos.", link:"#" },
+  { emoji:"🌱", gradient:["#bbf7d0","#86efac"], tag:"Paciência",    tagColor:"#22c55e", num:"02", title:"A Sementinha Impaciente",               desc:"Aprender que as melhores coisas levam tempo — uma lição de paciência e confiança.", link:"#" },
+  { emoji:"🐢", gradient:["#a5f3fc","#67e8f9"], tag:"Persistência", tagColor:"#06b6d4", num:"03", title:"A Tartaruga que Queria Voar",           desc:"Nunca desista dos seus sonhos! Uma história de determinação e criatividade.", link:"#" },
+  { emoji:"🤝", gradient:["#fce7f3","#fbcfe8"], tag:"Amizade",      tagColor:"#f472b6", num:"04", title:"O Urso e a Raposa que Eram Diferentes",  desc:"As diferenças nos completam — uma bela história sobre amizade verdadeira.", link:"#" },
+  { emoji:"💛", gradient:["#fef9c3","#fde047"], tag:"Gratidão",     tagColor:"#eab308", num:"05", title:"O Menino das Estrelinhas de Papel",      desc:"Ser grato transforma o mundo. Uma história sobre o poder do agradecimento.", link:"#" },
+  { emoji:"🌊", gradient:["#bfdbfe","#93c5fd"], tag:"Superação",    tagColor:"#3b82f6", num:"06", title:"A Peixinha que Descobriu o Mar",         desc:"Sair da zona de conforto é o começo da maior aventura da sua vida!", link:"#" },
+  { emoji:"🎨", gradient:["#e9d5ff","#d8b4fe"], tag:"Criatividade", tagColor:"#a855f7", num:"07", title:"A Menina que Pintava os Sonhos",         desc:"A criatividade floresce quando é compartilhada. Uma história cheia de cor!", link:"#" },
+  { emoji:"❤️", gradient:["#fecaca","#fca5a5"], tag:"Amor",         tagColor:"#ef4444", num:"08", title:"O Coração que Não Cabia no Peito",       desc:"Quanto mais amor você dá, mais você tem. Uma lição linda sobre amar.", link:"#" },
+  { emoji:"🦸‍♀️", gradient:["#ddd6fe","#c4b5fd"], tag:"Identidade", tagColor:"#8b5cf6", num:"09", title:"A Super-Heroína sem Capa",               desc:"Você já tem tudo o que precisa dentro de você. Seja o herói da sua história!", link:"#" },
+  { emoji:"🌙", gradient:["#e0f2fe","#bae6fd"], tag:"Esperança",    tagColor:"#0ea5e9", num:"10", title:"A Estrelinha que Quase Desistiu",        desc:"Mesmo nos momentos mais difíceis, você brilha. Uma história de esperança.", link:"#" },
+];
+
+const grid = document.getElementById("grid");
+books.forEach((b, i) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.style.animationDelay = (i * 0.05) + "s";
+  card.innerHTML = `
+    <div class="card-img" style="background:linear-gradient(135deg,${b.gradient[0]},${b.gradient[1]})">
+      <span class="num">📖 Ebook ${b.num}</span>
+      <span class="free">GRÁTIS</span>
+      <span style="filter:drop-shadow(0 4px 12px rgba(0,0,0,.15));animation:none">${b.emoji}</span>
+    </div>
+    <div class="card-body">
+      <span class="tag" style="background:${b.tagColor}">${b.tag}</span>
+      <div class="card-title">${b.title}</div>
+      <div class="card-desc">${b.desc}</div>
+      <a class="dl-btn" href="${b.link}" target="_blank" style="background:linear-gradient(135deg,#34d399,#059669)">
+        ⬇️ Baixar PDF Grátis
+      </a>
+    </div>`;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
